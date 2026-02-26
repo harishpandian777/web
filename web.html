@@ -1,0 +1,2056 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Veedu Build Style – Construction Materials & Skilled Labor</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    :root {
+      --primary: #6366f1;
+      --primary-dark: #4f46e5;
+      --accent: #ec4899;
+      --success: #10b981;
+      --bg: #0f172a;
+      --bg-light: #f8fafc;
+      --text: #1e293b;
+      --text-light: #64748b;
+      --card-bg: #ffffff;
+      --border: #e2e8f0;
+      --radius-lg: 20px;
+      --radius-md: 12px;
+      --shadow-soft: 0 10px 40px rgba(99, 102, 241, 0.1);
+      --shadow-md: 0 20px 60px rgba(99, 102, 241, 0.15);
+      --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+      background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 50%, #e2e8f0 100%);
+      background-attachment: fixed;
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: '';
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background-image: 
+        url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800"><defs><linearGradient id="sky" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%%" style="stop-color:rgba(200,220,240,0.15)"/><stop offset="100%%" style="stop-color:rgba(240,248,255,0.08)"/></linearGradient><linearGradient id="building" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%%" style="stop-color:rgba(100,140,180,0.08)"/><stop offset="100%%" style="stop-color:rgba(80,120,160,0.05)"/></linearGradient></defs><rect width="1200" height="800" fill="url(%23sky)"/><rect x="50" y="300" width="200" height="500" fill="url(%23building)" opacity="0.3"/><rect x="350" y="250" width="180" height="550" fill="url(%23building)" opacity="0.25"/><rect x="650" y="200" width="220" height="600" fill="url(%23building)" opacity="0.2"/><rect x="950" y="280" width="200" height="520" fill="url(%23building)" opacity="0.15"/></svg>'),
+        radial-gradient(circle at 20% 50%, rgba(99, 102, 241, 0.08) 0%, transparent 50%),
+        radial-gradient(circle at 80% 80%, rgba(236, 72, 153, 0.08) 0%, transparent 50%);
+      background-size: cover, cover, cover;
+      background-position: center, center, center;
+      pointer-events: none;
+      z-index: -1;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    /* Layout */
+    .page {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .container {
+      width: min(1120px, 100% - 32px);
+      margin: 0 auto;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Navbar */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      backdrop-filter: blur(20px);
+      background: rgba(248, 250, 252, 0.95);
+      border-bottom: 1px solid rgba(226, 232, 240, 0.6);
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+      transition: var(--transition);
+    }
+
+    .navbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 0;
+      gap: 20px;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      text-transform: uppercase;
+      color: var(--primary-dark);
+      font-size: 16px;
+    }
+
+    .logo-badge {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-size: 20px;
+      box-shadow: 0 12px 40px rgba(99, 102, 241, 0.35);
+      font-weight: 700;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      font-size: 14px;
+      color: var(--text-light);
+      font-weight: 500;
+    }
+
+    .nav-links a {
+      position: relative;
+      transition: var(--transition);
+      color: var(--text-light);
+    }
+
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: -2px;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: linear-gradient(90deg, var(--primary), var(--accent));
+      transition: var(--transition);
+    }
+
+    .nav-links a:hover {
+      color: var(--primary);
+    }
+
+    .nav-links a:hover::after {
+      width: 100%;
+    }
+
+    .nav-cta {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .btn {
+      border-radius: 999px;
+      border: none;
+      font-size: 14px;
+      padding: 10px 22px;
+      cursor: pointer;
+      transition: var(--transition);
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      white-space: nowrap;
+      font-weight: 600;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .btn::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: rgba(255, 255, 255, 0.2);
+      transition: left 0.3s ease;
+      z-index: -1;
+    }
+
+    .btn:hover::before {
+      left: 100%;
+    }
+
+    .btn-outline {
+      background: transparent;
+      border: 2px solid var(--border);
+      color: var(--text);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+      background: rgba(99, 102, 241, 0.05);
+      box-shadow: 0 8px 20px rgba(99, 102, 241, 0.15);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      color: #fff;
+      box-shadow: 0 12px 35px rgba(99, 102, 241, 0.35);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 16px 45px rgba(99, 102, 241, 0.45);
+    }
+
+    /* Hero */
+    .hero {
+      padding: 60px 0 40px;
+      position: relative;
+      background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 600"><defs><linearGradient id="construction" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%%" style="stop-color:rgba(200,200,200,0.3)"/><stop offset="50%%" style="stop-color:rgba(150,150,150,0.15)"/><stop offset="100%%" style="stop-color:rgba(100,100,100,0.05)"/></linearGradient><pattern id="grid" x="40" y="40" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M 40 0 L 0 0 0 40" fill="none" stroke="rgba(100,140,180,0.05)" stroke-width="1"/></pattern></defs><rect width="1000" height="600" fill="url(%23construction)"/><rect width="1000" height="600" fill="url(%23grid)"/><ellipse cx="900" cy="100" rx="150" ry="200" fill="rgba(99,102,241,0.06)"/><ellipse cx="100" cy="500" rx="200" ry="150" fill="rgba(236,72,153,0.05)"/></svg>');
+      background-size: cover;
+      background-attachment: fixed;
+      overflow: hidden;
+    }
+
+    .hero-image-bg {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: 0;
+      opacity: 0.95;
+    }
+
+    .hero-overlay {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: transparent;
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+    }
+
+    @media (max-width: 768px) {
+      .hero-image-bg {
+        display: none;
+      }
+      .hero-overlay {
+        background: linear-gradient(135deg, rgba(99, 102, 241, 0.25) 0%, rgba(236, 72, 153, 0.15) 100%);
+      }
+    }
+
+    .hero::after {
+      content: '';
+      position: absolute;
+      bottom: -10%;
+      right: -5%;
+      width: 400px;
+      height: 400px;
+      background: radial-gradient(circle, rgba(236, 72, 153, 0.1), transparent);
+      border-radius: 50%;
+      animation: float 6s ease-in-out infinite;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-20px); }
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+      gap: 50px;
+      align-items: center;
+    }
+
+    .hero-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      border-radius: 999px;
+      padding: 6px 12px 6px 6px;
+      background: linear-gradient(135deg, rgba(99, 102, 241, 0.08), rgba(236, 72, 153, 0.08));
+      border: 1px solid rgba(99, 102, 241, 0.3);
+      margin-bottom: 20px;
+      font-size: 12px;
+      color: var(--primary-dark);
+      font-weight: 600;
+    }
+
+    .hero-kicker-pill {
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      color: #fff;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    .hero-title {
+      font-size: clamp(36px, 5vw, 52px);
+      line-height: 1.15;
+      margin-bottom: 20px;
+      color: var(--text);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .hero-title span {
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero-subtitle {
+      font-size: 16px;
+      color: var(--text-light);
+      max-width: 35rem;
+      margin-bottom: 28px;
+      line-height: 1.7;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+      font-size: 13px;
+      color: var(--text-light);
+    }
+
+    .hero-meta span {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .hero-meta-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, var(--success), #34d399);
+      box-shadow: 0 0 0 8px rgba(16, 185, 129, 0.15);
+    }
+
+    .hero-card {
+      position: relative;
+      background: linear-gradient(135deg, #ffffff 0%, #f8fafc 100%);
+      border-radius: 24px;
+      box-shadow: var(--shadow-md);
+      padding: 28px;
+      border: 1px solid rgba(226, 232, 240, 0.6);
+      overflow: hidden;
+    }
+
+    .hero-card::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      right: -20%;
+      width: 300px;
+      height: 300px;
+      background: radial-gradient(circle, rgba(99, 102, 241, 0.1), transparent);
+      border-radius: 50%;
+    }
+
+    .hero-card::after {
+      content: '';
+      position: absolute;
+      bottom: -30%;
+      left: -10%;
+      width: 250px;
+      height: 250px;
+      background: radial-gradient(circle, rgba(236, 72, 153, 0.1), transparent);
+      border-radius: 50%;
+    }
+
+    .hero-card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 20px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-tag {
+      font-size: 11px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      color: #fff;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      font-weight: 700;
+    }
+
+    .hero-chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 18px;
+      position: relative;
+      z-index: 1;
+      font-size: 12px;
+    }
+
+    .hero-chip {
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, rgba(99, 102, 241, 0.1), rgba(99, 102, 241, 0.05));
+      border: 1px solid rgba(99, 102, 241, 0.3);
+      color: var(--primary-dark);
+      font-weight: 600;
+    }
+
+    .hero-metrics {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 18px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .metric {
+      padding: 14px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, rgba(99, 102, 241, 0.05), rgba(236, 72, 153, 0.05));
+      border: 1px solid rgba(226, 232, 240, 0.8);
+      text-align: left;
+      transition: var(--transition);
+    }
+
+    .metric:hover {
+      border-color: var(--primary);
+      box-shadow: 0 8px 25px rgba(99, 102, 241, 0.15);
+    }
+
+    .metric-label {
+      font-size: 11px;
+      color: var(--text-light);
+      margin-bottom: 4px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .metric-value {
+      font-weight: 800;
+      font-size: 18px;
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .metric-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      margin-top: 6px;
+      font-size: 10px;
+      color: var(--success);
+      background: rgba(16, 185, 129, 0.1);
+      padding: 4px 8px;
+      border-radius: 999px;
+      font-weight: 600;
+    }
+
+    .hero-banner {
+      margin-top: 8px;
+      padding: 14px 16px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 12px;
+      position: relative;
+      z-index: 1;
+      box-shadow: 0 8px 30px rgba(99, 102, 241, 0.3);
+    }
+
+    .hero-banner span.highlight {
+      color: #fbbf24;
+      font-weight: 700;
+    }
+
+    .hero-banner-pill {
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.2);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      font-size: 10px;
+      font-weight: 600;
+    }
+
+    /* Sections */
+    section {
+      padding: 50px 0;
+      position: relative;
+    }
+
+    section:nth-child(even) {
+      background: linear-gradient(135deg, rgba(99, 102, 241, 0.03) 0%, rgba(236, 72, 153, 0.02) 100%),
+                  url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 600"><defs><radialGradient id="worker" cx="20%" cy="30%"><stop offset="0%%" style="stop-color:rgba(100,150,200,0.08)"/><stop offset="100%%" style="stop-color:rgba(100,150,200,0.01)"/></radialGradient></defs><rect width="1000" height="600" fill="url(%23worker)"/><circle cx="150" cy="150" r="40" fill="rgba(100,140,180,0.1)"/><rect x="130" y="190" width="40" height="80" fill="rgba(100,140,180,0.08)"/><circle cx="850" cy="400" r="50" fill="rgba(236,72,153,0.08)"/><path d="M 500 100 L 600 200 L 500 300 Z" fill="rgba(99,102,241,0.06)"/></svg>') center/cover no-repeat;
+    }
+
+    section::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image: 
+        radial-gradient(circle at 0% 0%, rgba(99, 102, 241, 0.05) 0%, transparent 50%),
+        radial-gradient(circle at 100% 100%, rgba(236, 72, 153, 0.05) 0%, transparent 50%);
+      pointer-events: none;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      margin-bottom: 32px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .section-title {
+      font-size: 32px;
+      font-weight: 800;
+      color: var(--text);
+      letter-spacing: -0.02em;
+    }
+
+    .section-subtitle {
+      font-size: 15px;
+      color: var(--text-light);
+      margin-top: 8px;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      color: var(--primary);
+      padding: 8px 16px;
+      border-radius: 999px;
+      border: 1px solid rgba(99, 102, 241, 0.3);
+      background: rgba(99, 102, 241, 0.08);
+      font-weight: 600;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .pill:hover {
+      background: rgba(99, 102, 241, 0.15);
+      border-color: var(--primary);
+    }
+
+    /* Scroller grids */
+    .chip-grid {
+      display: grid;
+      grid-auto-flow: column;
+      grid-auto-columns: minmax(160px, 1fr);
+      gap: 12px;
+      overflow-x: auto;
+      padding-bottom: 8px;
+      scroll-snap-type: x mandatory;
+      position: relative;
+      z-index: 1;
+    }
+
+    .chip-card {
+      scroll-snap-align: start;
+      padding: 18px;
+      border-radius: 16px;
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-soft);
+      font-size: 13px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      transition: var(--transition);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .chip-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--primary), var(--accent), var(--success));
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: var(--transition);
+    }
+
+    .chip-card:hover::before {
+      transform: scaleX(1);
+    }
+
+    .chip-card::after {
+      content: '';
+      position: absolute;
+      top: -50%;
+      right: -20%;
+      width: 120px;
+      height: 120px;
+      background: radial-gradient(circle, rgba(99, 102, 241, 0.1), transparent);
+      border-radius: 50%;
+      transition: var(--transition);
+    }
+
+    .chip-card:hover::after {
+      transform: scale(1.2);
+    }
+
+    .chip-icon {
+      font-size: 28px;
+      margin-bottom: 8px;
+      display: block;
+      line-height: 1;
+    }
+
+    .chip-card:hover {
+      transform: translateY(-6px);
+      box-shadow: var(--shadow-md);
+      border-color: var(--primary);
+    }
+
+    .chip-card:hover .chip-icon {
+      animation: icon-bounce 0.6s ease-in-out;
+    }
+
+    @keyframes icon-bounce {
+      0% { transform: translateY(0) scale(1); }
+      50% { transform: translateY(-8px) scale(1.1); }
+      100% { transform: translateY(0) scale(1); }
+    }
+
+    .chip-label {
+      font-weight: 700;
+      color: var(--text);
+      font-size: 14px;
+    }
+
+    .chip-tag {
+      font-size: 12px;
+      color: var(--text-light);
+      line-height: 1.5;
+    }
+
+    .chip-logo {
+      width: 100%;
+      height: 80px;
+      object-fit: contain;
+      margin-bottom: 8px;
+      border-radius: 8px;
+      background: var(--light);
+      padding: 8px;
+    }
+
+    .chip-badge {
+      margin-top: 4px;
+      font-size: 10px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, rgba(99, 102, 241, 0.1), rgba(236, 72, 153, 0.1));
+      color: var(--primary-dark);
+      align-self: flex-start;
+      font-weight: 600;
+    }
+
+    /* Cards */
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .card {
+      background: var(--card-bg);
+      border-radius: 18px;
+      padding: 24px;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-soft);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      font-size: 14px;
+      transition: var(--transition);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--primary), var(--accent), var(--success));
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: var(--transition);
+    }
+
+    .card::after {
+      content: '';
+      position: absolute;
+      top: -40%;
+      right: -15%;
+      width: 150px;
+      height: 150px;
+      background: radial-gradient(circle, rgba(99, 102, 241, 0.12), transparent);
+      border-radius: 50%;
+      transition: var(--transition);
+    }
+
+    .card:hover {
+      transform: translateY(-8px);
+      box-shadow: var(--shadow-md);
+      border-color: var(--primary);
+    }
+
+    .card:hover::before {
+      transform: scaleX(1);
+    }
+
+    .card:hover::after {
+      transform: scale(1.1);
+    }
+
+    .card > * {
+      position: relative;
+      z-index: 2;
+    }
+
+    .card-image {
+      width: 100%;
+      height: 160px;
+      background: linear-gradient(135deg, rgba(99, 102, 241, 0.15) 0%, rgba(236, 72, 153, 0.08) 100%);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 56px;
+      margin: -24px -24px 12px -24px;
+      border-bottom: 1px solid var(--border);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card-image::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(circle at 20% 50%, rgba(99, 102, 241, 0.1) 0%, transparent 50%),
+                        radial-gradient(circle at 80% 80%, rgba(236, 72, 153, 0.1) 0%, transparent 50%);
+    }
+
+    .card-image span {
+      position: relative;
+      z-index: 1;
+    }
+
+    .card-title {
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 8px;
+      font-size: 16px;
+    }
+
+    .card-desc {
+      font-size: 14px;
+      color: var(--text-light);
+      line-height: 1.6;
+      flex-grow: 1;
+    }
+
+    .card-tag {
+      font-size: 11px;
+      border-radius: 999px;
+      padding: 4px 10px;
+      background: linear-gradient(135deg, rgba(99, 102, 241, 0.1), rgba(99, 102, 241, 0.05));
+      color: var(--primary-dark);
+      align-self: flex-start;
+      font-weight: 700;
+    }
+
+    .card-meta {
+      margin-top: auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      color: var(--text-light);
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+    }
+
+    /* Steps */
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .step-card {
+      background: var(--card-bg);
+      border-radius: 18px;
+      padding: 28px;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-soft);
+      transition: var(--transition);
+      position: relative;
+    }
+
+    .step-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: linear-gradient(135deg, rgba(99, 102, 241, 0.05), transparent);
+      border-radius: 18px;
+      opacity: 0;
+      transition: var(--transition);
+    }
+
+    .step-card:hover {
+      transform: translateY(-8px);
+      box-shadow: var(--shadow-md);
+      border-color: var(--primary);
+    }
+
+    .step-card:hover::before {
+      opacity: 1;
+    }
+
+    .step-icon {
+      font-size: 40px;
+      margin-bottom: 12px;
+      display: block;
+      animation: bounce 2s ease-in-out infinite;
+    }
+
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-8px); }
+    }
+
+    .step-card:hover .step-icon {
+      animation: bounce-hover 0.6s ease-in-out;
+    }
+
+    @keyframes bounce-hover {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-12px); }
+    }
+
+    .step-number {
+      width: 44px;
+      height: 44px;
+      border-radius: 999px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 18px;
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      color: #fff;
+      margin-bottom: 12px;
+      box-shadow: 0 8px 25px rgba(99, 102, 241, 0.3);
+      position: relative;
+      z-index: 1;
+    }
+
+    .step-title {
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 8px;
+      font-size: 16px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .step-text {
+      font-size: 14px;
+      color: var(--text-light);
+      line-height: 1.6;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border);
+      margin-top: 40px;
+      background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+      color: var(--text-light);
+      padding: 40px 0;
+      position: relative;
+      overflow: hidden;
+    }
+
+    footer::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image: 
+        radial-gradient(circle at 10% 50%, rgba(99, 102, 241, 0.05) 0%, transparent 50%),
+        radial-gradient(circle at 90% 50%, rgba(236, 72, 153, 0.05) 0%, transparent 50%);
+      pointer-events: none;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 2fr 1.4fr 1.4fr 1.6fr;
+      gap: 30px;
+      font-size: 13px;
+      margin-bottom: 24px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .footer-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 12px;
+    }
+
+    .footer-links a {
+      display: block;
+      margin-bottom: 8px;
+      color: var(--text-light);
+      transition: var(--transition);
+      font-weight: 500;
+    }
+
+    .footer-links a:hover {
+      color: var(--primary);
+    }
+
+    .footer-bottom {
+      margin-top: 20px;
+      font-size: 12px;
+      color: var(--text-light);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+      align-items: center;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+      position: relative;
+      z-index: 1;
+    }
+
+    .contact-line {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .contact-line span {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+      color: var(--text-light);
+    }
+
+    .badge-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      padding: 6px 12px;
+      font-size: 11px;
+      color: var(--text);
+      background: linear-gradient(135deg, rgba(99, 102, 241, 0.08), rgba(236, 72, 153, 0.08));
+      font-weight: 600;
+    }
+
+    /* Project Slider Styles */
+    #projects-slider {
+      padding: 80px 0 60px;
+      background: linear-gradient(135deg, rgba(99, 102, 241, 0.03) 0%, rgba(236, 72, 153, 0.02) 100%);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .slider-container {
+      position: relative;
+      max-width: 100%;
+      margin: 0 auto;
+      overflow: hidden;
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-md);
+    }
+
+    .slider-wrapper {
+      position: relative;
+      overflow: hidden;
+      height: 400px;
+    }
+
+    .slider {
+      position: relative;
+      height: 100%;
+      width: 100%;
+    }
+
+    .slide {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      transition: opacity 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+      animation: none;
+    }
+
+    .slide.active {
+      opacity: 1;
+      animation: slideIn 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    @keyframes slideIn {
+      from {
+        opacity: 0;
+        transform: scale(1.05);
+      }
+      to {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+
+    .slide img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .slide-content {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: linear-gradient(135deg, rgba(0, 0, 0, 0.7) 0%, rgba(0, 0, 0, 0.4) 100%);
+      color: white;
+      padding: 32px 28px;
+      transform: translateY(20px);
+      opacity: 0;
+      animation: slideContentIn 0.8s ease 0.2s forwards;
+    }
+
+    @keyframes slideContentIn {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .slide-content h3 {
+      font-size: 28px;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .slide-content p {
+      font-size: 16px;
+      opacity: 0.9;
+    }
+
+    .slider-btn {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      background: linear-gradient(135deg, rgba(99, 102, 241, 0.9), rgba(236, 72, 153, 0.9));
+      color: white;
+      border: none;
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      font-size: 24px;
+      cursor: pointer;
+      z-index: 10;
+      transition: var(--transition);
+      box-shadow: 0 8px 20px rgba(99, 102, 241, 0.4);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .slider-btn:hover {
+      background: linear-gradient(135deg, rgba(99, 102, 241, 1), rgba(236, 72, 153, 1));
+      transform: translateY(-50%) scale(1.1);
+      box-shadow: 0 12px 30px rgba(99, 102, 241, 0.6);
+    }
+
+    .slider-btn-prev {
+      left: 20px;
+    }
+
+    .slider-btn-next {
+      right: 20px;
+    }
+
+    .slider-dots {
+      position: absolute;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      gap: 12px;
+      z-index: 10;
+    }
+
+    .dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.5);
+      cursor: pointer;
+      transition: var(--transition);
+      border: 2px solid transparent;
+    }
+
+    .dot:hover {
+      background: rgba(255, 255, 255, 0.8);
+    }
+
+    .dot.active {
+      background: white;
+      width: 32px;
+      border-radius: 6px;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+    }
+
+    /* Responsive */
+    @media (max-width: 960px) {
+      .hero-grid {
+        grid-template-columns: minmax(0, 1.1fr);
+      }
+      .hero-card {
+        order: -1;
+      }
+      .grid-3 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .steps {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .footer-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 640px) {
+      .nav-links {
+        display: none;
+      }
+      .hero {
+        padding-top: 30px;
+      }
+      .grid-3,
+      .steps,
+      .footer-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .hero-actions {
+        flex-direction: column;
+        align-items: stretch;
+      }
+      .hero-card {
+        border-radius: 18px;
+      }
+      .section-title {
+        font-size: 24px;
+      }
+    }
+
+    /* Realistic Background Images from Online Sources */
+    section:nth-of-type(2)::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background-image: url('https://images.unsplash.com/photo-1517694712202-14dd9538aa97?w=1200&h=400&fit=crop&q=80');
+      background-size: cover;
+      background-position: center;
+      opacity: 0.15;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    section:nth-of-type(2) {
+      position: relative;
+      background: linear-gradient(135deg, rgba(248, 250, 252, 0.95) 0%, rgba(241, 245, 249, 0.95) 100%);
+    }
+
+    section:nth-of-type(2) > * {
+      position: relative;
+      z-index: 1;
+    }
+
+    section:nth-of-type(3)::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background-image: url('https://images.unsplash.com/photo-1552664730-d307ca884978?w=1200&h=500&fit=crop&q=80');
+      background-size: cover;
+      background-position: center;
+      opacity: 0.12;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    section:nth-of-type(3) {
+      position: relative;
+      background: linear-gradient(135deg, rgba(248, 250, 252, 0.97) 0%, rgba(241, 245, 249, 0.97) 100%);
+    }
+
+    section:nth-of-type(3) > * {
+      position: relative;
+      z-index: 1;
+    }
+
+    section:nth-of-type(4)::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background-image: url('https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=1200&h=500&fit=crop&q=80');
+      background-size: cover;
+      background-position: center;
+      opacity: 0.14;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    section:nth-of-type(4) {
+      position: relative;
+      background: linear-gradient(135deg, rgba(248, 250, 252, 0.96) 0%, rgba(241, 245, 249, 0.96) 100%);
+    }
+
+    section:nth-of-type(4) > * {
+      position: relative;
+      z-index: 1;
+    }
+
+    section:nth-of-type(5)::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background-image: url('https://images.unsplash.com/photo-1552664730-d307ca884978?w=1200&h=400&fit=crop&q=80');
+      background-size: cover;
+      background-position: center;
+      opacity: 0.13;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    section:nth-of-type(5) {
+      position: relative;
+      background: linear-gradient(135deg, rgba(248, 250, 252, 0.96) 0%, rgba(241, 245, 249, 0.96) 100%);
+    }
+
+    section:nth-of-type(5) > * {
+      position: relative;
+      z-index: 1;
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <!-- Navbar -->
+    <header class="navbar">
+      <div class="container navbar-inner">
+        <div class="logo">
+          <div class="logo-badge" style="background: linear-gradient(135deg, #6366f1 0%, #ec4899 100%); font-weight: 800; font-size: 18px; letter-spacing: -1px;">VB</div>
+          <div>
+            Veedu Build
+            <div style="font-size:10px; font-weight:500; text-transform:uppercase; letter-spacing:.12em; color:#6b7280;">
+              Materials & Skilled Labor
+            </div>
+          </div>
+        </div>
+        <nav class="nav-links">
+          <a href="#materials">Materials</a>
+          <a href="#professionals">Professionals</a>
+          <a href="#how-it-works">How it works</a>
+          <a href="#brands">Brands</a>
+          <a href="#contact">Contact</a>
+        </nav>
+        <div class="nav-cta">
+          <a href="login.html" class="btn btn-outline" style="text-decoration: none; display: inline-block;">Login</a>
+          <button class="btn btn-primary">Download App</button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Hero -->
+    <main>
+      <section class="hero">
+        <div class="hero-overlay"></div>
+        <div class="container hero-grid hero-content">
+          <div>
+            <div class="hero-kicker">
+              <span class="hero-kicker-pill">Smart Platform</span>
+              One place for builders, contractors & vendors
+            </div>
+            <h1 class="hero-title">
+              Get <span>construction materials</span> & skilled labor in minutes.
+            </h1>
+            <p class="hero-subtitle">
+              Compare prices from top vendors, hire verified professionals, and manage all your
+              construction needs from a single app – from cement and steel to electricians and
+              interior designers.
+            </p>
+            <div class="hero-actions">
+              <a href="login.html" class="btn btn-primary" style="text-decoration: none; display: inline-block;">
+                Get Started Free
+                <span style="font-size: 16px;">➜</span>
+              </a>
+              <button class="btn btn-outline">View Vendor App</button>
+            </div>
+            <div class="hero-meta">
+              <span><span class="hero-meta-dot"></span> Live quotes from nearby vendors</span>
+              <span>90 days free trial access</span>
+              <span>Trusted brands & certified professionals</span>
+            </div>
+          </div>
+
+          <aside class="hero-card" aria-label="Summary of platform features">
+            <div class="hero-card-header">
+              <div>
+                <div class="hero-tag">Smart Construction Dashboard</div>
+                <div style="font-size:13px; font-weight:600; margin-top:6px;">
+                  Plan, source & manage in one place
+                </div>
+              </div>
+              <div style="font-size:11px; color:var(--muted);">
+                Real-time enquiries
+                <div style="font-weight:600; color:#0f172a;">24/7</div>
+              </div>
+            </div>
+
+            <div class="hero-chip-row">
+              <span class="hero-chip">Building Materials</span>
+              <span class="hero-chip">Electricals</span>
+              <span class="hero-chip">Plumbing & Sanitary</span>
+              <span class="hero-chip">Interiors</span>
+            </div>
+
+            <div class="hero-metrics">
+              <div class="metric">
+                <div class="metric-label">Active Vendors</div>
+                <div class="metric-value">2,850+</div>
+                <div class="metric-badge">
+                  <span style="font-size:10px;">▲</span>
+                  <span>Growing weekly</span>
+                </div>
+              </div>
+              <div class="metric">
+                <div class="metric-label">Professionals</div>
+                <div class="metric-value">1,400+</div>
+                <div class="metric-badge">
+                  <span>Verified</span>
+                </div>
+              </div>
+              <div class="metric">
+                <div class="metric-label">Avg. Quote Time</div>
+                <div class="metric-value">12 min</div>
+                <div class="metric-badge">
+                  <span>Instant updates</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="hero-banner">
+              <div>
+                <div style="font-size:11px;">Get multiple quotes instantly</div>
+                <div style="font-size:12px; margin-top:2px;">
+                  Stay anonymous & choose the <span class="highlight">best price</span> with ease.
+                </div>
+              </div>
+              <div class="hero-banner-pill">
+                Customer App · Vendor App
+              </div>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <!-- Categories / Materials -->
+      <section id="materials">
+        <div class="container">
+          <div class="section-header">
+            <div>
+              <div class="section-title">Our Categories</div>
+              <div class="section-subtitle">
+                From raw materials to interiors – everything you need to build.
+              </div>
+            </div>
+            <div class="pill">View all materials →</div>
+          </div>
+
+          <div class="chip-grid" aria-label="Material categories">
+            <article class="chip-card">
+              <div class="chip-icon">🏗️</div>
+              <div class="chip-label">Building Materials</div>
+              <div class="chip-tag">Cement, steel, sand, aggregates, blocks</div>
+              <div class="chip-badge">Core structure</div>
+            </article>
+            <article class="chip-card">
+              <div class="chip-icon">⚡</div>
+              <div class="chip-label">Electricals & Lighting</div>
+              <div class="chip-tag">LEDs, switches, wires, panels</div>
+              <div class="chip-badge">Energy-efficient</div>
+            </article>
+            <article class="chip-card">
+              <div class="chip-icon">🚰</div>
+              <div class="chip-label">Plumbing & Sanitary</div>
+              <div class="chip-tag">Pipes, fittings, faucets, closets</div>
+              <div class="chip-badge">Leak-proof solutions</div>
+            </article>
+            <article class="chip-card">
+              <div class="chip-icon">🎨</div>
+              <div class="chip-label">Flooring & Tiles</div>
+              <div class="chip-tag">Marble, granite, vitrified, wooden</div>
+              <div class="chip-badge">Designer finishes</div>
+            </article>
+            <article class="chip-card">
+              <div class="chip-icon">🖌️</div>
+              <div class="chip-label">Paints & Coatings</div>
+              <div class="chip-tag">Emulsion, enamel, primers, waterproofing</div>
+              <div class="chip-badge">Weather ready</div>
+            </article>
+            <article class="chip-card">
+              <div class="chip-icon">🚪</div>
+              <div class="chip-label">Doors, Windows & Hardware</div>
+              <div class="chip-tag">Frames, handles, locks, fittings</div>
+              <div class="chip-badge">Secure & stylish</div>
+            </article>
+            <article class="chip-card">
+              <div class="chip-icon">✨</div>
+              <div class="chip-label">Interiors & Decor</div>
+              <div class="chip-tag">False ceiling, wall décor, furniture fittings</div>
+              <div class="chip-badge">Turnkey interiors</div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Products highlight -->
+      <section>
+        <div class="container">
+          <div class="section-header">
+            <div>
+              <div class="section-title">Popular Products</div>
+              <div class="section-subtitle">
+                Discover trending products trusted by builders and contractors.
+              </div>
+            </div>
+            <div class="pill">View full catalogue →</div>
+          </div>
+
+          <div class="grid-3">
+            <article class="card">
+              <div class="card-image"><span>🏢</span></div>
+              <div class="card-tag">Cement</div>
+              <div class="card-title">Premium OPC & PPC Cement</div>
+              <p class="card-desc">
+                Top brands for strong foundations, columns, beams and slabs with consistent quality.
+              </p>
+              <div class="card-meta">
+                <span>Bulk & retail options</span>
+                <span>Best price match</span>
+              </div>
+            </article>
+            <article class="card">
+              <div class="card-image"><span>💡</span></div>
+              <div class="card-tag">Lighting</div>
+              <div class="card-title">Architectural LED Lighting</div>
+              <p class="card-desc">
+                Indoor, outdoor, façade and workspace lighting designed for efficiency and style.
+              </p>
+              <div class="card-meta">
+                <span>Energy saving</span>
+                <span>Brand warranty</span>
+              </div>
+            </article>
+            <article class="card">
+              <div class="card-image"><span>🚿</span></div>
+              <div class="card-tag">Sanitary Wares</div>
+              <div class="card-title">Modern Toilets & Fittings</div>
+              <p class="card-desc">
+                Closets, basins, showers and accessories that blend comfort with contemporary design.
+              </p>
+              <div class="card-meta">
+                <span>Easy maintenance</span>
+                <span>Fast delivery</span>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Professionals -->
+      <section id="professionals">
+        <div class="container">
+          <div class="section-header">
+            <div>
+              <div class="section-title">Skilled Professionals</div>
+              <div class="section-subtitle">
+                Hire verified experts for every stage of your project.
+              </div>
+            </div>
+            <div class="pill">View all professionals →</div>
+          </div>
+
+          <div class="grid-3">
+            <article class="card">
+              <div class="card-image"><span>📐</span></div>
+              <div class="card-title">Engineers & Architects</div>
+              <p class="card-desc">
+                Structural engineers and architects for planning, design, and technical approvals.
+              </p>
+              <div class="card-meta">
+                <span>End-to-end planning</span>
+                <span>Project-ready</span>
+              </div>
+            </article>
+            <article class="card">
+              <div class="card-image"><span>🧱</span></div>
+              <div class="card-title">Masons & Contractors</div>
+              <p class="card-desc">
+                Skilled masons, contractors and helpers for brickwork, concrete, finishing and more.
+              </p>
+              <div class="card-meta">
+                <span>On-time execution</span>
+                <span>Site support</span>
+              </div>
+            </article>
+            <article class="card">
+              <div class="card-image"><span>⚡</span></div>
+              <div class="card-title">Electricians & Plumbers</div>
+              <p class="card-desc">
+                Certified electricians, plumbers and AC mechanics for safe and reliable installations.
+              </p>
+              <div class="card-meta">
+                <span>Service & AMC</span>
+                <span>Verified experts</span>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- How it works -->
+      <section id="how-it-works">
+        <div class="container">
+          <div class="section-header">
+            <div>
+              <div class="section-title">Get Started in 3 Simple Steps</div>
+              <div class="section-subtitle">
+                Download the app, post your requirement and start receiving quotes instantly.
+              </div>
+            </div>
+          </div>
+
+          <div class="steps">
+            <article class="step-card">
+              <div class="step-icon">📱</div>
+              <div class="step-number">1</div>
+              <h3 class="step-title">Install the App</h3>
+              <p class="step-text">
+                Download our Customer or Vendor app from the Google Play Store and sign in with your
+                mobile number.
+              </p>
+            </article>
+            <article class="step-card">
+              <div class="step-icon">✅</div>
+              <div class="step-number">2</div>
+              <h3 class="step-title">Register & Setup</h3>
+              <p class="step-text">
+                Complete your profile, add your site or shop details, and unlock 90 days of trial
+                access.
+              </p>
+            </article>
+            <article class="step-card">
+              <div class="step-icon">📝</div>
+              <div class="step-number">3</div>
+              <h3 class="step-title">Post Enquiries</h3>
+              <p class="step-text">
+                Post material or service enquiries, stay anonymous, receive multiple quotes and pick
+                the best offer.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Project Slider Section -->
+      <section id="projects-slider">
+        <div class="container">
+          <div class="section-header">
+            <div>
+              <div class="section-title">Previous Projects Showcase</div>
+              <div class="section-subtitle">
+                Beautiful construction projects completed by our trusted network.
+              </div>
+            </div>
+          </div>
+
+          <div class="slider-container">
+            <div class="slider-wrapper">
+              <div class="slider">
+                <div class="slide active">
+                  <img src="https://images.pexels.com/photos/1573096/pexels-photo-1573096.jpeg?w=800&h=500&fit=crop" alt="Modern Building Complex">
+                  <div class="slide-content">
+                    <h3>Modern Building Complex</h3>
+                    <p>₹4.2 Cr • Chennai • 2023</p>
+                  </div>
+                </div>
+                <div class="slide">
+                  <img src="https://images.pexels.com/photos/1437493/pexels-photo-1437493.jpeg?w=800&h=500&fit=crop" alt="Commercial Office Space">
+                  <div class="slide-content">
+                    <h3>Commercial Office Space</h3>
+                    <p>₹6.5 Cr • Coimbatore • 2022</p>
+                  </div>
+                </div>
+                <div class="slide">
+                  <img src="https://images.pexels.com/photos/534220/pexels-photo-534220.jpeg?w=800&h=500&fit=crop" alt="Residential Complex">
+                  <div class="slide-content">
+                    <h3>Luxury Residential Complex</h3>
+                    <p>₹8.9 Cr • Salem • 2023</p>
+                  </div>
+                </div>
+                <div class="slide">
+                  <img src="https://images.pexels.com/photos/410730/pexels-photo-410730.jpeg?w=800&h=500&fit=crop" alt="Smart Building">
+                  <div class="slide-content">
+                    <h3>Smart Building Infrastructure</h3>
+                    <p>₹5.7 Cr • Madurai • 2023</p>
+                  </div>
+                </div>
+                <div class="slide">
+                  <img src="https://images.pexels.com/photos/1451416/pexels-photo-1451416.jpeg?w=800&h=500&fit=crop" alt="Green Building">
+                  <div class="slide-content">
+                    <h3>Eco-Friendly Green Building</h3>
+                    <p>₹7.1 Cr • Trichy • 2022</p>
+                  </div>
+                </div>
+                <div class="slide">
+                  <img src="https://images.pexels.com/photos/93400/pexels-photo-93400.jpeg?w=800&h=500&fit=crop" alt="Heritage Restoration">
+                  <div class="slide-content">
+                    <h3>Heritage Restoration Project</h3>
+                    <p>₹3.4 Cr • Erode • 2023</p>
+                  </div>
+                </div>
+                <div class="slide">
+                  <img src="https://images.pexels.com/photos/224924/pexels-photo-224924.jpeg?w=800&h=500&fit=crop" alt="Ultra Modern Tower">
+                  <div class="slide-content">
+                    <h3>Ultra Modern Tower Complex</h3>
+                    <p>₹12.8 Cr • Chennai • 2024</p>
+                  </div>
+                </div>
+                <div class="slide">
+                  <img src="https://images.pexels.com/photos/69483/pexels-photo-69483.jpeg?w=800&h=500&fit=crop" alt="Industrial Complex">
+                  <div class="slide-content">
+                    <h3>Industrial Manufacturing Complex</h3>
+                    <p>₹9.3 Cr • Coimbatore • 2023</p>
+                  </div>
+                </div>
+                <div class="slide">
+                  <img src="https://images.pexels.com/photos/238211/pexels-photo-238211.jpeg?w=800&h=500&fit=crop" alt="Retail Mega Complex">
+                  <div class="slide-content">
+                    <h3>Retail Mega Shopping Complex</h3>
+                    <p>₹15.6 Cr • Kanchipuram • 2022</p>
+                  </div>
+                </div>
+                <div class="slide">
+                  <img src="https://images.pexels.com/photos/259870/pexels-photo-259870.jpeg?w=800&h=500&fit=crop" alt="Healthcare Hub">
+                  <div class="slide-content">
+                    <h3>Advanced Healthcare Building</h3>
+                    <p>₹8.7 Cr • Vellore • 2023</p>
+                  </div>
+                </div>
+                <div class="slide">
+                  <img src="https://images.pexels.com/photos/1702140/pexels-photo-1702140.jpeg?w=800&h=500&fit=crop" alt="Education Campus">
+                  <div class="slide-content">
+                    <h3>Premium Education Campus</h3>
+                    <p>₹11.2 Cr • Tiruppur • 2024</p>
+                  </div>
+                </div>
+                <div class="slide">
+                  <img src="https://images.pexels.com/photos/259940/pexels-photo-259940.jpeg?w=800&h=500&fit=crop" alt="Luxury Resort">
+                  <div class="slide-content">
+                    <h3>Luxury Resort & Spa Complex</h3>
+                    <p>₹18.5 Cr • Mahabalipuram • 2023</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <button class="slider-btn slider-btn-prev" onclick="moveSlide(-1)">❮</button>
+            <button class="slider-btn slider-btn-next" onclick="moveSlide(1)">❯</button>
+
+            <div class="slider-dots">
+              <span class="dot active" onclick="currentSlide(1)"></span>
+              <span class="dot" onclick="currentSlide(2)"></span>
+              <span class="dot" onclick="currentSlide(3)"></span>
+              <span class="dot" onclick="currentSlide(4)"></span>
+              <span class="dot" onclick="currentSlide(5)"></span>
+              <span class="dot" onclick="currentSlide(6)"></span>
+              <span class="dot" onclick="currentSlide(7)"></span>
+              <span class="dot" onclick="currentSlide(8)"></span>
+              <span class="dot" onclick="currentSlide(9)"></span>
+              <span class="dot" onclick="currentSlide(10)"></span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Brands -->
+      <section id="brands">
+        <div class="container">
+          <div class="section-header">
+            <div>
+              <div class="section-title">Trusted Brands</div>
+              <div class="section-subtitle">
+                Partnered with leading construction & electrical brands.
+              </div>
+            </div>
+            <div class="pill">Explore all brands →</div>
+          </div>
+
+          <div class="chip-grid">
+            <div class="chip-card">
+              <div class="chip-label">Ambuja Cement</div>
+              <div class="chip-tag">High performance cement.</div>
+            </div>
+            <div class="chip-card">
+              <div class="chip-label">JK Cement</div>
+              <div class="chip-tag">Trusted cement solutions.</div>
+            </div>
+            <div class="chip-card">
+              <div class="chip-label">Ramco Cement</div>
+              <div class="chip-tag">Quality building cement.</div>
+            </div>
+            <div class="chip-card">
+              <div class="chip-label">Dalmia Cement</div>
+              <div class="chip-tag">Premium cement brand.</div>
+            </div>
+            <div class="chip-card">
+              <div class="chip-label">Bajaj Electricals</div>
+              <div class="chip-tag">Electrical solutions.</div>
+            </div>
+            <div class="chip-card">
+              <div class="chip-label">Finolex Cables</div>
+              <div class="chip-tag">Quality electrical cables.</div>
+            </div>
+            <div class="chip-card">
+              <div class="chip-label">Nippon Paint</div>
+              <div class="chip-tag">Premium paint coatings.</div>
+            </div>
+            <div class="chip-card">
+              <div class="chip-label">Nerolac Paints</div>
+              <div class="chip-tag">Decorative paint range.</div>
+            </div>
+            <div class="chip-card">
+              <div class="chip-label">Hindware</div>
+              <div class="chip-tag">Sanitary ware & taps.</div>
+            </div>
+            <div class="chip-card">
+              <div class="chip-label">Anchor Electricals</div>
+              <div class="chip-tag">Electrical switches.</div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer id="contact">
+      <div class="container">
+        <div class="footer-grid">
+          <div>
+            <div class="footer-title">Veedu Build Applications</div>
+            <p>
+              A smart construction platform connecting builders, contractors, vendors and
+              professionals to simplify sourcing and execution.
+            </p>
+            <div style="margin-top:10px; display:flex; gap:8px; flex-wrap:wrap;">
+              <span class="badge-pill">Customer App</span>
+              <span class="badge-pill">Vendor App</span>
+            </div>
+          </div>
+          <div>
+            <div class="footer-title">Quick Links</div>
+            <div class="footer-links">
+              <a href="#">Home</a>
+              <a href="#">FAQ</a>
+              <a href="#">About Us</a>
+              <a href="#">Terms & Conditions</a>
+              <a href="#contact">Contact Us</a>
+            </div>
+          </div>
+          <div>
+            <div class="footer-title">Popular Services</div>
+            <div class="footer-links">
+              <a href="#materials">Modular Switches & Sockets</a>
+              <a href="#materials">Doors & Hardware</a>
+              <a href="#materials">Wall & Floor Tiles</a>
+              <a href="#professionals">Interior Designers</a>
+            </div>
+          </div>
+          <div>
+            <div class="footer-title">Contact</div>
+            <div class="contact-line">
+              <span>📞 +91 000 000 0000</span>
+              <span>✉️ sampleweb@gmail.com</span>
+              <span>
+                📍 East 3rd Cross Street,<br />
+                &nbsp;&nbsp;&nbsp;&nbsp;xxxxxx, yyyyyy,<br />
+                &nbsp;&nbsp;&nbsp;&nbsp;xxx,yyyy 0000000
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          <span>© 2025 All rights reserved by Minsway Solutions</span>
+          <span>Designed for builders, contractors & vendors</span>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    // Slider Functionality
+    let slideIndex = 1;
+
+    function moveSlide(n) {
+      showSlide(slideIndex += n);
+    }
+
+    function currentSlide(n) {
+      showSlide(slideIndex = n);
+    }
+
+    function showSlide(n) {
+      const slides = document.querySelectorAll('.slide');
+      const dots = document.querySelectorAll('.dot');
+
+      if (n > slides.length) {
+        slideIndex = 1;
+      }
+      if (n < 1) {
+        slideIndex = slides.length;
+      }
+
+      slides.forEach(slide => slide.classList.remove('active'));
+      dots.forEach(dot => dot.classList.remove('active'));
+
+      slides[slideIndex - 1].classList.add('active');
+      dots[slideIndex - 1].classList.add('active');
+    }
+
+    // Auto slide every 5 seconds
+    setInterval(() => {
+      moveSlide(1);
+    }, 5000);
+
+    // Initialize slider
+    showSlide(slideIndex);
+  </script>
+  <!-- Floating social share + like buttons -->
+  <div class="social-fab" aria-hidden="false">
+    <button class="fab-btn" data-network="facebook" title="Share on Facebook" aria-label="Share on Facebook" style="color:#1877F2;">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <path d="M22 12.073C22 6.507 17.523 2 12 2S2 6.507 2 12.073C2 17.09 5.657 21.288 10.438 22v-7.028H7.898v-2.9h2.54V9.797c0-2.506 1.492-3.89 3.777-3.89 1.094 0 2.238.195 2.238.195v2.46h-1.26c-1.243 0-1.63.771-1.63 1.562v1.875h2.773l-.443 2.9h-2.33V22C18.343 21.288 22 17.09 22 12.073z"/>
+      </svg>
+    </button>
+    <button class="fab-btn" data-network="twitter" title="Share on Twitter" aria-label="Share on Twitter" style="color:#1DA1F2;">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <path d="M23 3a10.9 10.9 0 0 1-3.14.86A4.48 4.48 0 0 0 22.43 1s-1.6.95-3.6 1.74A4.48 4.48 0 0 0 12 6.29 12.77 12.77 0 0 1 1.64 2s-4 9 5 13a13 13 0 0 1-7 2c9 5 20 0 20-11.5a4.5 4.5 0 0 0-.08-.83A7.72 7.72 0 0 0 23 3z"/>
+      </svg>
+    </button>
+    <button class="fab-btn" data-network="pinterest" title="Pin on Pinterest">📌</button>
+    <button class="fab-btn" data-network="linkedin" title="Share on LinkedIn">🔗</button>
+    <button class="fab-btn like" id="likeBtn" title="Like this">❤ <span class="like-count">0</span></button>
+  </div>
+
+  <style>
+    .social-fab {
+      position: fixed;
+      left: 18px;
+      top: 50%;
+      transform: translateY(-50%);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      z-index: 99999;
+      pointer-events: auto;
+    }
+
+    .fab-btn {
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      border: none;
+      background: #fff;
+      box-shadow: 0 6px 18px rgba(16,24,40,0.12);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      cursor: pointer;
+      transition: transform 0.18s ease, box-shadow 0.18s ease, background 0.18s ease;
+      padding: 0;
+    }
+
+    .fab-btn:hover { transform: translateY(-4px); box-shadow: 0 10px 26px rgba(16,24,40,0.16); }
+
+    .fab-btn.like { font-size: 16px; }
+    .fab-btn.like.liked { background: linear-gradient(135deg,#ff6b81,#ff3864); color: #fff; }
+    .like-count { margin-left:6px; font-size:12px; vertical-align:middle; }
+
+    @media (max-width: 640px) {
+      .social-fab { left: auto; right: 12px; top: auto; bottom: 18px; flex-direction: row; transform: none; }
+      .fab-btn { width:44px; height:44px; }
+    }
+  </style>
+
+  <script>
+    (function(){
+      function openPopup(url) {
+        window.open(url, '_blank', 'toolbar=0,status=0,width=700,height=500');
+      }
+
+      function share(network) {
+        const pageUrl = encodeURIComponent(window.location.href);
+        const text = encodeURIComponent(document.querySelector('.hero-title')?.innerText || document.title);
+        const img = encodeURIComponent('https://images.unsplash.com/photo-1509395176047-4a66953fd231?auto=format&fit=crop&w=1600&q=80');
+
+        let url = '';
+        switch(network) {
+          case 'facebook':
+            url = `https://www.facebook.com/sharer/sharer.php?u=${pageUrl}`;
+            break;
+          case 'twitter':
+            url = `https://twitter.com/intent/tweet?text=${text}&url=${pageUrl}`;
+            break;
+          case 'pinterest':
+            url = `https://pinterest.com/pin/create/button/?url=${pageUrl}&media=${img}&description=${text}`;
+            break;
+          case 'linkedin':
+            url = `https://www.linkedin.com/sharing/share-offsite/?url=${pageUrl}`;
+            break;
+        }
+        if (url) openPopup(url);
+      }
+
+      document.querySelectorAll('.fab-btn[data-network]').forEach(btn => {
+        btn.addEventListener('click', () => share(btn.dataset.network));
+      });
+
+      // Like button with simple localStorage persistence
+      const likeBtn = document.getElementById('likeBtn');
+      const likeCountEl = likeBtn.querySelector('.like-count');
+      const STORAGE_KEY = 'vb-liked';
+      const COUNT_KEY = 'vb-like-count';
+
+      let liked = localStorage.getItem(STORAGE_KEY) === '1';
+      let count = parseInt(localStorage.getItem(COUNT_KEY) || '0', 10) || 0;
+
+      function renderLike() {
+        likeCountEl.textContent = count;
+        if (liked) likeBtn.classList.add('liked'); else likeBtn.classList.remove('liked');
+      }
+
+      likeBtn.addEventListener('click', () => {
+        liked = !liked;
+        count = liked ? count + 1 : Math.max(0, count - 1);
+        localStorage.setItem(STORAGE_KEY, liked ? '1' : '0');
+        localStorage.setItem(COUNT_KEY, String(count));
+        renderLike();
+      });
+
+      renderLike();
+    })();
+  </script>
+</body>
+</html>
